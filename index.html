@@ -1,128 +1,714 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HUNANIMA - Machines Agricoles Simples</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PORTFOLIO HAUS, LLC | Management, Scientific &amp; Technical Consulting</title>
+  <meta name="description" content="Private independent management, scientific, and technical consulting firm in Atlanta, Georgia, specializing in strategic advisory, operational systems, and portfolio architecture." />
+
+  <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans & IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deepIndigo: '#0D1021',
+            indigoChamber: '#171C36',
+            warmParchment: '#F7F4EC',
+            vellumCard: '#EFECE2',
+            terracottaFlame: {
+              DEFAULT: '#D8572A',
+              light: '#EE764C',
+              dark: '#A83B15',
+            },
+            sageVerdigris: '#2E6F65',
+            ochreBrass: '#C9973B',
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+          boxShadow: {
+            'haus-lift': '0 26px 54px -16px rgba(13, 16, 33, 0.2)',
+            'terracotta-glow': '0 0 42px -10px rgba(216, 87, 42, 0.42)',
+          }
+        }
+      }
+    }
+  </script>
+
   <style>
     body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background-color: #fefefe;
-      color: #333;
+      background-color: #F7F4EC;
+      color: #0D1021;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
     }
-    header {
-      background-color: #2e7d32; /* Vert foncé */
-      color: #fdd835; /* Jaune vif */
-      padding: 20px;
-      text-align: center;
+
+    .haus-aurora-text {
+      background: linear-gradient(125deg, #0D1021 10%, #D8572A 55%, #2E6F65 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    header h1 {
-      margin: 0;
-      font-size: 2.5em;
+
+    .blueprint-weave {
+      background-image:
+        linear-gradient(to right, rgba(13, 16, 33, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 16, 33, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
     }
-    header p {
-      margin: 5px 0 0;
-      font-size: 1.2em;
-    }
-    nav {
-      background-color: #fdd835;
-      padding: 10px;
-      text-align: center;
-    }
-    nav a {
-      margin: 0 15px;
-      text-decoration: none;
-      font-weight: bold;
-      color: #2e7d32;
-    }
-    .hero {
-      background: url('https://i.pinimg.com/550x/a9/df/51/a9df5172829f8c05f5b92f97553d41ae.jpg') no-repeat center center/cover;
-      height: 350px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      text-shadow: 2px 2px 4px #000;
-      font-size: 2em;
-    }
-    section {
-      padding: 50px 20px;
-      text-align: center;
-    }
-    section h2 {
-      color: #2e7d32;
-      margin-bottom: 20px;
-    }
-    .gallery {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 20px;
-    }
-    .gallery img {
-      width: 280px;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-    }
-    footer {
-      background-color: #2e7d32;
-      color: #fff;
-      text-align: center;
-      padding: 20px;
-    }
-    footer p {
-      margin: 5px 0;
+
+    .range-slider::-webkit-slider-thumb {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #D8572A;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(13, 16, 33, 0.35);
+      cursor: pointer;
     }
   </style>
 </head>
-<body>
+<body class="antialiased selection:bg-terracottaFlame selection:text-white">
 
-  <header>
-    <h1>HUNANIMA</h1>
-    <p>Machines Agricoles Simples et Fiables</p>
+  <!-- FLOATING GLASS DOCK HEADER -->
+  <header class="sticky top-0 z-50 bg-warmParchment/90 backdrop-blur-md border-b border-deepIndigo/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-3.5 group">
+        <div class="w-11 h-11 rounded-2xl bg-deepIndigo text-warmParchment flex items-center justify-center shadow-sm group-hover:bg-terracottaFlame transition-colors">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3L21 10V21H3V10L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 21V13H15V21M8 10H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block font-serif text-2xl sm:text-[26px] tracking-wide text-deepIndigo leading-none">PORTFOLIO HAUS, LLC</span>
+          <span class="block font-mono text-[10px] uppercase tracking-[0.22em] text-terracottaFlame-dark font-semibold mt-1">Management &bull; Scientific &bull; Technical</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-widest text-deepIndigo/75">
+        <a href="#simulator" class="hover:text-terracottaFlame-dark transition-colors">Advisory Lab</a>
+        <a href="#visuals" class="hover:text-terracottaFlame-dark transition-colors">Case Visuals</a>
+        <a href="#atlanta-hq" class="hover:text-terracottaFlame-dark transition-colors">Atlanta HQ &amp; Policy</a>
+        <a href="#connect" class="hover:text-terracottaFlame-dark transition-colors">Connect</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="tel:+13254750555" class="font-mono text-xs text-deepIndigo/85 hover:text-deepIndigo px-3.5 py-2 rounded-xl border border-deepIndigo/15 bg-white transition-colors tabular-nums">
+          +1 (325) 475-0555
+        </a>
+        <a href="#connect" class="px-5 py-2.5 rounded-xl bg-terracottaFlame hover:bg-terracottaFlame-dark text-white font-mono font-bold text-xs uppercase tracking-wider transition-all shadow-sm hover:shadow-terracotta-glow">
+          Engage Haus
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-toggle" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl border border-deepIndigo/20 text-deepIndigo">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-warmParchment border-b border-deepIndigo/15 px-6 py-5 space-y-4">
+      <a href="#simulator" class="block font-mono text-xs uppercase tracking-widest text-deepIndigo hover:text-terracottaFlame-dark">Interactive Advisory Lab</a>
+      <a href="#visuals" class="block font-mono text-xs uppercase tracking-widest text-deepIndigo hover:text-terracottaFlame-dark">Visual Monograph</a>
+      <a href="#atlanta-hq" class="block font-mono text-xs uppercase tracking-widest text-deepIndigo hover:text-terracottaFlame-dark">Atlanta Registry &amp; Privacy</a>
+      <a href="#connect" class="block font-mono text-xs uppercase tracking-widest text-deepIndigo hover:text-terracottaFlame-dark">Inquiries &amp; Contact</a>
+      <div class="pt-3 border-t border-deepIndigo/10 flex flex-col gap-1.5 font-mono text-xs">
+        <a href="tel:+13254750555" class="font-semibold text-deepIndigo">+1 (325) 475-0555</a>
+        <a href="mailto:contact@portfoliohaus.org" class="font-semibold text-terracottaFlame-dark">contact@portfoliohaus.org</a>
+      </div>
+    </div>
   </header>
 
-  <nav>
-    <a href="#about">À propos</a>
-    <a href="#gallery">Galerie</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <main id="top">
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: EDITORIAL MONUMENT HERO & ATLANTA LENOX SHOWCASE          -->
+    <!-- ===================================================================== -->
+    <section class="relative py-16 lg:py-24 blueprint-weave border-b border-deepIndigo/10 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Left Editorial Narrative -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-deepIndigo/15 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-sageVerdigris animate-pulse"></span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-sageVerdigris font-semibold">Atlanta, Georgia &bull; NAICS 5416 Consulting</span>
+            </div>
 
-  <div class="hero">
-    <p>Votre partenaire pour des machines agricoles durables</p>
-  </div>
+            <h1 class="font-serif text-5xl sm:text-6xl lg:text-[74px] leading-[0.98] tracking-tight text-deepIndigo">
+              Architecture for <span class="haus-aurora-text italic">Complex</span> Portfolios.
+            </h1>
 
-  <section id="about">
-    <h2>À propos de nous</h2>
-    <p>
-      Chez <strong>HUNANIMA</strong>, nous nous spécialisons dans la fabrication et la distribution de 
-      <strong>machines agricoles simples</strong> pour faciliter le travail des agriculteurs. 
-      Nos solutions combinent <em>durabilité, efficacité et innovation</em> afin de répondre aux besoins de toutes les exploitations.
-    </p>
-  </section>
+            <p class="text-base sm:text-lg text-deepIndigo/75 leading-relaxed max-w-xl">
+              <strong class="text-deepIndigo font-semibold">PORTFOLIO HAUS, LLC</strong> is a private independent management, scientific, and technical consulting firm in Atlanta, Georgia—guiding organizations through structured strategy, systems rigor, and portfolio clarity.
+            </p>
 
-  <section id="gallery">
-    <h2>Nos Machines</h2>
-    <div class="gallery">
-      <img src="http://ogden_images.s3.amazonaws.com/www.motherearthnews.com/images/2014/11/22234423/Boaz-Mini-Combine-jpg.jpg" alt="Mini moissonneuse">
-      <img src="https://krs-agro.ru/products/zagotovka_kormov/elho/19/7.jpg" alt="Machine agricole">
-      <img src="https://img.mod-network.net/files/images/6218ac69d37fb/SimpleFarmSilov1000_6222.jpg" alt="Équipement agricole simple">
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <a href="#connect" class="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-deepIndigo hover:bg-terracottaFlame text-warmParchment font-mono text-xs font-bold uppercase tracking-wider transition-all shadow-md">
+                Start a Consultation
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+              <button type="button" id="hero-copy-btn" class="inline-flex items-center gap-2 px-5 py-4 rounded-2xl border border-deepIndigo/20 bg-white hover:border-terracottaFlame text-deepIndigo font-mono text-xs transition-colors">
+                <i data-lucide="copy" class="w-3.5 h-3.5 text-terracottaFlame-dark"></i>
+                <span>contact@portfoliohaus.org</span>
+              </button>
+            </div>
+
+            <!-- Practice Highlights -->
+            <div class="pt-4 grid grid-cols-3 gap-4 border-t border-deepIndigo/10 font-mono">
+              <div>
+                <span class="text-[10px] uppercase text-deepIndigo/55 block">Sector</span>
+                <span class="text-sm font-bold text-deepIndigo">NAICS 5416</span>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase text-deepIndigo/55 block">Discipline</span>
+                <span class="text-sm font-bold text-deepIndigo">SIC 8742</span>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase text-deepIndigo/55 block">Base</span>
+                <span class="text-sm font-bold text-deepIndigo">Atlanta, GA</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Visual Frame -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden border-2 border-deepIndigo/15 shadow-haus-lift group cursor-pointer lightbox-open" data-img="https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1400&q=85" data-caption="PORTFOLIO HAUS, LLC — Atlanta Advisory &amp; Systems Studio">
+              <img 
+                src="https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1100&q=85" 
+                alt="Contemporary advisory studio workspace with natural light" 
+                class="w-full h-[450px] sm:h-[520px] object-cover object-center group-hover:scale-105 transition-transform duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-deepIndigo/90 via-deepIndigo/20 to-transparent"></div>
+              
+              <div class="absolute bottom-6 left-6 right-6 p-5 rounded-2xl bg-white/95 backdrop-blur-md border border-deepIndigo/15 text-deepIndigo flex items-center justify-between gap-4">
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-terracottaFlame-dark font-bold block">Registered Atlanta Location</span>
+                  <span class="font-serif text-xl sm:text-2xl text-deepIndigo">3651 Lenox Rd NE Unit 155, Atlanta, GA 30305</span>
+                </div>
+                <div class="w-11 h-11 rounded-xl bg-terracottaFlame text-white flex items-center justify-center shrink-0">
+                  <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: INNOVATIVE INTERACTIVE PORTFOLIO WEIGHT & RISK LAB         -->
+    <!-- ===================================================================== -->
+    <section id="simulator" class="py-20 bg-vellumCard border-b border-deepIndigo/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-terracottaFlame-dark font-bold block mb-1">01 / Interactive Advisory Lab</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-deepIndigo">
+              Portfolio Architecture &amp; Scope Balancer
+            </h2>
+          </div>
+          <p class="text-sm text-deepIndigo/75 max-w-md">
+            Adjust the interactive levers below to explore how strategic advisory, technical systems, and scientific analysis balance across an engagement.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Left Interactive Sliders -->
+          <div class="lg:col-span-7 rounded-3xl bg-white border border-deepIndigo/15 p-8 shadow-haus-lift space-y-6">
+            
+            <!-- Slider 1 -->
+            <div class="space-y-2">
+              <div class="flex justify-between font-mono text-xs font-bold">
+                <label for="slider-mgmt" class="uppercase tracking-wider text-deepIndigo">Management &amp; Strategic Consulting</label>
+                <span id="val-mgmt" class="text-terracottaFlame-dark">45%</span>
+              </div>
+              <input id="slider-mgmt" type="range" min="10" max="80" value="45" class="range-slider w-full h-2 rounded-lg bg-vellumCard cursor-pointer">
+              <p class="text-xs text-deepIndigo/65">Organizational alignment, portfolio governance, and executive decision frameworks.</p>
+            </div>
+
+            <!-- Slider 2 -->
+            <div class="space-y-2">
+              <div class="flex justify-between font-mono text-xs font-bold">
+                <label for="slider-tech" class="uppercase tracking-wider text-deepIndigo">Technical &amp; Systems Architecture</label>
+                <span id="val-tech" class="text-sageVerdigris">35%</span>
+              </div>
+              <input id="slider-tech" type="range" min="10" max="80" value="35" class="range-slider w-full h-2 rounded-lg bg-vellumCard cursor-pointer">
+              <p class="text-xs text-deepIndigo/65">Operational workflow engineering, data modeling, and scalable technical infrastructure.</p>
+            </div>
+
+            <!-- Slider 3 -->
+            <div class="space-y-2">
+              <div class="flex justify-between font-mono text-xs font-bold">
+                <label for="slider-sci" class="uppercase tracking-wider text-deepIndigo">Scientific &amp; Analytical Evaluation</label>
+                <span id="val-sci" class="text-ochreBrass">20%</span>
+              </div>
+              <input id="slider-sci" type="range" min="5" max="70" value="20" class="range-slider w-full h-2 rounded-lg bg-vellumCard cursor-pointer">
+              <p class="text-xs text-deepIndigo/65">Empirical assessment, risk calibration, and evidence-backed methodology.</p>
+            </div>
+
+            <!-- Live Stacked Composition Bar -->
+            <div class="pt-4 border-t border-deepIndigo/10 space-y-2.5">
+              <div class="flex justify-between font-mono text-[11px] uppercase tracking-wider text-deepIndigo/65">
+                <span>Normalized Engagement Mix</span>
+                <span id="mix-status" class="font-bold text-sageVerdigris">Balanced Architecture</span>
+              </div>
+              <div class="w-full h-5 rounded-full overflow-hidden flex bg-vellumCard p-0.5 border border-deepIndigo/10">
+                <div id="bar-mgmt" class="h-full bg-terracottaFlame transition-all duration-300 rounded-l-full" style="width: 45%;"></div>
+                <div id="bar-tech" class="h-full bg-sageVerdigris transition-all duration-300" style="width: 35%;"></div>
+                <div id="bar-sci" class="h-full bg-ochreBrass transition-all duration-300 rounded-r-full" style="width: 20%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Dynamic Synthesis Card -->
+          <div class="lg:col-span-5 rounded-3xl bg-deepIndigo text-warmParchment p-8 shadow-haus-lift flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-terracottaFlame-light font-bold block">Live Advisory Readout</span>
+              <h3 id="lab-headline" class="font-serif text-3xl sm:text-4xl text-white leading-tight">
+                Strategy-Led With Technical Depth
+              </h3>
+              <p id="lab-summary" class="text-sm text-warmParchment/80 leading-relaxed">
+                Prioritizes executive portfolio structure and management clarity supported by strong technical systems and analytical verification.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-indigoChamber border border-white/10 space-y-2.5 font-mono text-xs">
+              <div class="flex justify-between">
+                <span class="text-warmParchment/60">Primary Focus</span>
+                <span id="lab-primary" class="text-terracottaFlame-light font-bold">Management Consulting</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-warmParchment/60">Engagement Pace</span>
+                <span class="text-white font-bold">Structured &amp; Iterative</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-warmParchment/60">Domicile</span>
+                <span class="text-sageVerdigris font-bold">Atlanta, GA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: VISUAL CASE GALLERY (LIGHTBOX ENABLED)                   -->
+    <!-- ===================================================================== -->
+    <section id="visuals" class="py-20 bg-warmParchment border-b border-deepIndigo/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-sageVerdigris font-bold block mb-1">02 / Visual Monograph</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-deepIndigo">
+              Advisory, Analytics &amp; Precision
+            </h2>
+          </div>
+          <p class="text-sm text-deepIndigo/70 max-w-md">
+            Tap any image below to inspect in full screen.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Card 1 -->
+          <div class="group rounded-3xl overflow-hidden bg-white border border-deepIndigo/15 shadow-sm hover:shadow-haus-lift transition-all cursor-pointer lightbox-open" data-img="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=85" data-caption="Management Consulting &amp; Strategic Alignment">
+            <div class="h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=85" alt="Strategy session with structured planning boards" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="p-6">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-terracottaFlame-dark font-bold">Management</span>
+              <h3 class="font-serif text-2xl text-deepIndigo mt-1">Portfolio &amp; Operational Strategy</h3>
+              <p class="text-xs text-deepIndigo/70 mt-1.5 leading-relaxed">Aligning multi-initiative roadmaps with measurable business milestones.</p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="group rounded-3xl overflow-hidden bg-white border border-deepIndigo/15 shadow-sm hover:shadow-haus-lift transition-all cursor-pointer lightbox-open" data-img="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=85" data-caption="Technical Systems &amp; Analytical Modeling">
+            <div class="h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=85" alt="Analytical data visualization and systems metrics" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="p-6">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-sageVerdigris font-bold">Technical</span>
+              <h3 class="font-serif text-2xl text-deepIndigo mt-1">Data &amp; Systems Architecture</h3>
+              <p class="text-xs text-deepIndigo/70 mt-1.5 leading-relaxed">Translating technical complexity into clear, actionable operating models.</p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="group rounded-3xl overflow-hidden bg-white border border-deepIndigo/15 shadow-sm hover:shadow-haus-lift transition-all cursor-pointer lightbox-open" data-img="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1400&q=85" data-caption="Scientific Rigor &amp; Collaborative Execution">
+            <div class="h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=85" alt="Advisors reviewing analytical frameworks together" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            </div>
+            <div class="p-6">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-ochreBrass font-bold">Scientific</span>
+              <h3 class="font-serif text-2xl text-deepIndigo mt-1">Evidence-Driven Advisory</h3>
+              <p class="text-xs text-deepIndigo/70 mt-1.5 leading-relaxed">Methodical problem solving grounded in disciplined inquiry and verification.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: ATLANTA HEADQUARTERS & PRIVACY POLICY                     -->
+    <!-- ===================================================================== -->
+    <section id="atlanta-hq" class="py-20 bg-deepIndigo text-warmParchment">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          <!-- Left Corporate Profile -->
+          <div class="lg:col-span-5 space-y-6">
+            <span class="font-mono text-xs uppercase tracking-[0.25em] text-terracottaFlame-light font-bold block">03 / Registry &amp; Governance</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-white leading-tight">
+              Headquartered in Atlanta, Georgia.
+            </h2>
+            <p class="text-sm sm:text-base text-warmParchment/75 leading-relaxed">
+              PORTFOLIO HAUS, LLC is a private independent consulting establishment in Atlanta, operating across management, scientific, and technical consulting services with clarity and discretion.
+            </p>
+
+            <div class="p-6 rounded-2xl bg-indigoChamber border border-white/10 space-y-4 font-mono text-xs">
+              <div>
+                <span class="text-[10px] uppercase tracking-wider text-terracottaFlame-light block">Registered Office</span>
+                <p class="text-sm text-white font-sans font-semibold mt-1">3651 Lenox Rd NE Unit 155<br>Atlanta, GA 30305-3963, United States</p>
+              </div>
+              <div class="pt-3 border-t border-white/10 flex justify-between">
+                <span class="text-warmParchment/60">Classification</span>
+                <span class="text-terracottaFlame-light font-bold">NAICS 5416 &bull; SIC 8742</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-warmParchment/60">Entity Status</span>
+                <span class="text-white font-bold">Private Independent</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Accordion (Includes Undated Privacy Policy) -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="rounded-2xl bg-indigoChamber border border-white/10 overflow-hidden">
+              <button type="button" class="haus-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+                <span class="font-serif text-2xl text-white">Management, Scientific &amp; Technical Consulting Scope</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 text-terracottaFlame-light transition-transform"></i>
+              </button>
+              <div class="haus-body px-6 pb-6 text-sm text-warmParchment/80 leading-relaxed">
+                Classified within Management, Scientific, and Technical Consulting Services (NAICS 5416 / SIC 8742), PORTFOLIO HAUS, LLC provides structured strategic guidance, operational evaluation, and portfolio architecture from Atlanta, Georgia.
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-indigoChamber border border-white/10 overflow-hidden">
+              <button type="button" class="haus-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+                <span class="font-serif text-2xl text-white">Direct Client &amp; Counterparty Correspondence</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 text-terracottaFlame-light transition-transform"></i>
+              </button>
+              <div class="haus-body hidden px-6 pb-6 text-sm text-warmParchment/80 leading-relaxed">
+                For consulting inquiries, counterparty verification, or administrative coordination, contact PORTFOLIO HAUS, LLC directly at <span class="text-terracottaFlame-light">contact@portfoliohaus.org</span> or call <span class="text-white tabular-nums">+1 (325) 475-0555</span>.
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-indigoChamber border border-white/10 overflow-hidden">
+              <button type="button" class="haus-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4">
+                <span class="font-serif text-2xl text-white">Privacy Policy &amp; Confidentiality Standards</span>
+                <i data-lucide="chevron-down" class="w-5 h-5 text-terracottaFlame-light transition-transform"></i>
+              </button>
+              <div class="haus-body hidden px-6 pb-6 text-sm text-warmParchment/80 leading-relaxed space-y-2">
+                <p>
+                  <strong>Information Collected:</strong> PORTFOLIO HAUS, LLC collects only the contact details (such as your name, email address, and inquiry notes) voluntarily submitted through our correspondence channels to respond to consulting, partnership, or administrative requests.
+                </p>
+                <p>
+                  <strong>Confidentiality &amp; Non-Sale:</strong> All submitted correspondence is treated with strict confidentiality. We never sell, rent, or distribute personal or organizational contact information to third parties.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: DIRECT CONSULTATION & DISPATCH FORM                        -->
+    <!-- ===================================================================== -->
+    <section id="connect" class="py-20 bg-vellumCard">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          <!-- Left Direct Contact Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-[0.25em] text-terracottaFlame-dark font-bold block mb-1">04 / Direct Desk</span>
+              <h2 class="font-serif text-4xl sm:text-5xl text-deepIndigo">
+                Connect With the Haus.
+              </h2>
+              <p class="text-deepIndigo/75 text-sm sm:text-base mt-2 leading-relaxed">
+                Reach out to PORTFOLIO HAUS, LLC regarding consulting engagements, technical advisory, or verification requests.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="p-5 rounded-2xl bg-white border border-deepIndigo/15 shadow-sm flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-11 h-11 rounded-2xl bg-terracottaFlame text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-deepIndigo/60 block">Direct Email</span>
+                    <a href="mailto:contact@portfoliohaus.org" class="text-deepIndigo font-semibold text-sm hover:text-terracottaFlame-dark break-all">
+                      contact@portfoliohaus.org
+                    </a>
+                  </div>
+                </div>
+                <button type="button" id="copy-email-btn" title="Copy Email" class="p-2.5 rounded-xl border border-deepIndigo/15 hover:border-terracottaFlame text-deepIndigo/70 hover:text-terracottaFlame-dark transition-colors">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                </button>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-white border border-deepIndigo/15 shadow-sm flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-deepIndigo text-warmParchment flex items-center justify-center shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5 text-terracottaFlame-light"></i>
+                </div>
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-deepIndigo/60 block">Telephone Line</span>
+                  <a href="tel:+13254750555" class="text-deepIndigo font-semibold text-base hover:text-terracottaFlame-dark tabular-nums">
+                    +1 (325) 475-0555
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form -->
+          <div class="lg:col-span-7">
+            <div class="rounded-3xl bg-white border border-deepIndigo/15 p-8 sm:p-10 shadow-haus-lift">
+              <h3 class="font-serif text-3xl text-deepIndigo mb-1">Advisory &amp; General Inquiry</h3>
+              <p class="font-mono text-xs text-deepIndigo/60 mb-6">Addressed to PORTFOLIO HAUS, LLC &bull; Atlanta, GA</p>
+
+              <form id="haus-form" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="sender-name" class="block font-mono text-xs uppercase tracking-wider text-deepIndigo/75 font-bold mb-1.5">Full Name / Organization *</label>
+                    <input type="text" id="sender-name" required placeholder="e.g., Devon Reid" class="w-full px-4 py-3 rounded-xl bg-warmParchment border border-deepIndigo/15 text-deepIndigo text-sm placeholder-deepIndigo/35 focus:outline-none focus:border-terracottaFlame">
+                  </div>
+                  <div>
+                    <label for="sender-email" class="block font-mono text-xs uppercase tracking-wider text-deepIndigo/75 font-bold mb-1.5">Email Address *</label>
+                    <input type="email" id="sender-email" required placeholder="name@organization.com" class="w-full px-4 py-3 rounded-xl bg-warmParchment border border-deepIndigo/15 text-deepIndigo text-sm placeholder-deepIndigo/35 focus:outline-none focus:border-terracottaFlame">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="sender-message" class="block font-mono text-xs uppercase tracking-wider text-deepIndigo/75 font-bold mb-1.5">Inquiry Details *</label>
+                  <textarea id="sender-message" rows="4" required placeholder="Describe your consulting needs, portfolio scope, or verification inquiry..." class="w-full px-4 py-3 rounded-xl bg-warmParchment border border-deepIndigo/15 text-deepIndigo text-sm placeholder-deepIndigo/35 focus:outline-none focus:border-terracottaFlame"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-4 rounded-2xl bg-terracottaFlame hover:bg-terracottaFlame-dark text-white font-mono text-xs font-bold uppercase tracking-widest transition-all shadow-md flex items-center justify-center gap-2">
+                  <span>Send Inquiry</span>
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+              </form>
+
+              <!-- Success State -->
+              <div id="haus-success" class="hidden text-center py-8 space-y-3">
+                <div class="w-12 h-12 rounded-full bg-sageVerdigris/20 text-sageVerdigris flex items-center justify-center mx-auto">
+                  <i data-lucide="check" class="w-6 h-6"></i>
+                </div>
+                <h4 class="font-serif text-3xl text-deepIndigo">Inquiry Prepared</h4>
+                <p class="text-xs text-deepIndigo/75 max-w-sm mx-auto">
+                  Thank you, <span id="haus-confirm-name" class="font-bold text-deepIndigo"></span>. Your message has been formatted for <span class="text-terracottaFlame-dark font-semibold">contact@portfoliohaus.org</span>.
+                </p>
+                <div class="pt-2">
+                  <a id="haus-mailto" href="mailto:contact@portfoliohaus.org" class="px-6 py-2.5 rounded-xl bg-deepIndigo text-warmParchment font-mono text-xs font-bold uppercase tracking-wider inline-block">
+                    Open Email Client
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-deepIndigo text-warmParchment/75 py-12 border-t border-white/10 font-mono text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div>
+          <span class="font-serif text-2xl text-white block">PORTFOLIO HAUS, LLC</span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-terracottaFlame-light block mt-0.5">Management, Scientific &amp; Technical Consulting</span>
+        </div>
+        <div class="text-center md:text-right space-y-1">
+          <p>3651 Lenox Rd NE Unit 155, Atlanta, GA 30305-3963, United States</p>
+          <p>
+            Email: <a href="mailto:contact@portfoliohaus.org" class="text-terracottaFlame-light hover:underline">contact@portfoliohaus.org</a>
+            &nbsp;|&nbsp;
+            Phone: <a href="tel:+13254750555" class="text-white hover:underline">+1 (325) 475-0555</a>
+          </p>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-warmParchment/50 text-[11px]">
+        <p>&copy; <span id="year-now"></span> PORTFOLIO HAUS, LLC. All Rights Reserved.</p>
+        <p>Atlanta, Georgia &bull; United States</p>
+      </div>
     </div>
-  </section>
-
-  <section id="contact">
-    <h2>Contactez-nous</h2>
-    <p><strong>Email :</strong> admin@tyusex.shop</p>
-    <p><strong>Téléphone :</strong> +33 7 38 50 26 36</p>
-    <p><strong>Adresse :</strong> Avenue Baratier, Montmorency, 95160, France</p>
-  </section>
-
-  <footer>
-    <p>&copy; 2025 HUNANIMA - Tous droits réservés.</p>
   </footer>
 
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-deepIndigo/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="relative max-w-4xl w-full">
+      <button type="button" id="lightbox-close" aria-label="Close" class="absolute -top-12 right-0 text-white hover:text-terracottaFlame-light p-2">
+        <i data-lucide="x" class="w-8 h-8"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="Expanded View" class="w-full max-h-[80vh] object-contain rounded-2xl border border-terracottaFlame/40">
+      <p id="lightbox-caption" class="text-white text-center font-serif text-2xl mt-4"></p>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="copy-toast" class="hidden fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl bg-deepIndigo border border-terracottaFlame text-warmParchment font-mono text-xs uppercase tracking-wider shadow-lg">
+    Copied: contact@portfoliohaus.org
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    lucide.createIcons();
+    document.getElementById('year-now').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    menuToggle.addEventListener('click', () => mobileDrawer.classList.toggle('hidden'));
+    mobileDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileDrawer.classList.add('hidden')));
+
+    // Interactive Portfolio & Consulting Scope Balancer
+    const sliderMgmt = document.getElementById('slider-mgmt');
+    const sliderTech = document.getElementById('slider-tech');
+    const sliderSci = document.getElementById('slider-sci');
+
+    const valMgmt = document.getElementById('val-mgmt');
+    const valTech = document.getElementById('val-tech');
+    const valSci = document.getElementById('val-sci');
+
+    const barMgmt = document.getElementById('bar-mgmt');
+    const barTech = document.getElementById('bar-tech');
+    const barSci = document.getElementById('bar-sci');
+
+    const labHeadline = document.getElementById('lab-headline');
+    const labSummary = document.getElementById('lab-summary');
+    const labPrimary = document.getElementById('lab-primary');
+
+    function updateBalancer() {
+      const rawM = Number(sliderMgmt.value);
+      const rawT = Number(sliderTech.value);
+      const rawS = Number(sliderSci.value);
+      const total = rawM + rawT + rawS;
+
+      const pctM = Math.round((rawM / total) * 100);
+      const pctT = Math.round((rawT / total) * 100);
+      const pctS = Math.max(0, 100 - pctM - pctT);
+
+      valMgmt.textContent = `${pctM}%`;
+      valTech.textContent = `${pctT}%`;
+      valSci.textContent = `${pctS}%`;
+
+      barMgmt.style.width = `${pctM}%`;
+      barTech.style.width = `${pctT}%`;
+      barSci.style.width = `${pctS}%`;
+
+      if (pctM >= pctT && pctM >= pctS) {
+        labPrimary.textContent = 'Management Consulting';
+        labHeadline.textContent = 'Strategy-Led With Technical Depth';
+        labSummary.textContent = 'Prioritizes executive portfolio structure and management clarity supported by strong technical systems and analytical verification.';
+      } else if (pctT >= pctM && pctT >= pctS) {
+        labPrimary.textContent = 'Technical Architecture';
+        labHeadline.textContent = 'Systems-First Operational Design';
+        labSummary.textContent = 'Focuses on resilient technical infrastructure, structured data workflows, and scalable process engineering across the enterprise.';
+      } else {
+        labPrimary.textContent = 'Scientific Evaluation';
+        labHeadline.textContent = 'Evidence & Risk-Calibrated Advisory';
+        labSummary.textContent = 'Centers engagements on rigorous analytical modeling, empirical assessment, and disciplined risk governance.';
+      }
+    }
+
+    [sliderMgmt, sliderTech, sliderSci].forEach(el => el.addEventListener('input', updateBalancer));
+
+    // Accordion
+    document.querySelectorAll('.haus-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const body = btn.nextElementSibling;
+        const icon = btn.querySelector('i');
+        const opening = body.classList.contains('hidden');
+        body.classList.toggle('hidden');
+        icon.style.transform = opening ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+    });
+
+    // Lightbox Modal
+    const lightboxModal = document.getElementById('lightbox-modal');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    document.querySelectorAll('.lightbox-open').forEach(item => {
+      item.addEventListener('click', () => {
+        lightboxImg.src = item.dataset.img;
+        lightboxCaption.textContent = item.dataset.caption;
+        lightboxModal.classList.remove('hidden');
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => lightboxModal.classList.add('hidden'));
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) lightboxModal.classList.add('hidden');
+    });
+
+    // Copy Email Toast
+    const toast = document.getElementById('copy-toast');
+    const copyEmailFn = () => {
+      navigator.clipboard.writeText('contact@portfoliohaus.org').then(() => {
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2400);
+      });
+    };
+    document.getElementById('copy-email-btn').addEventListener('click', copyEmailFn);
+    document.getElementById('hero-copy-btn').addEventListener('click', copyEmailFn);
+
+    // Contact Form Submission
+    const hausForm = document.getElementById('haus-form');
+    const hausSuccess = document.getElementById('haus-success');
+    const hausConfirmName = document.getElementById('haus-confirm-name');
+    const hausMailto = document.getElementById('haus-mailto');
+
+    hausForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sender-name').value.trim();
+      const email = document.getElementById('sender-email').value.trim();
+      const message = document.getElementById('sender-message').value.trim();
+
+      hausConfirmName.textContent = name;
+      const subject = encodeURIComponent(`Consulting Inquiry from ${name} — PORTFOLIO HAUS, LLC`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nInquiry Details:\n${message}`);
+      hausMailto.href = `mailto:contact@portfoliohaus.org?subject=${subject}&body=${body}`;
+
+      hausForm.classList.add('hidden');
+      hausSuccess.classList.remove('hidden');
+    });
+  </script>
 </body>
 </html>
